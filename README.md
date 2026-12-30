@@ -20,6 +20,18 @@ The offline example allows 20 runs and supplies two tasks with different simulat
 
 You supply the work and the scoring rule. A score that rewards speed alone can favor a fast job that produces poor results.
 
+## Give a new maintenance job its first trial
+
+A fixed list of optional maintenance tasks tends to give the first job the available time. A newly added check can sit at the bottom of the list without ever being tried.
+
+**Worked example** — Give the selector two recurring checks. The existing link checker has ten recorded runs with an average reward of 0.9. A new image-caption audit has no recorded runs. Ask `ucb1Select` for the next task. The untried audit should go first. Record its result using the same scoring rule, then inspect the next selection with both histories present.
+
+**What you gain** — You can verify that an established favorite leaves room to discover a useful new job. Track the measured outcomes to see whether extra runs are worthwhile.
+
+**When to keep it simple** — Use a fixed schedule for mandatory checks. This selector prioritizes optional work and cannot guarantee a deadline.
+
+[Compare related tools](../../../genesis-suite/blob/codex/initial-release/TOOLS.md) · [Test against your current workflow](../../../genesis-suite/blob/codex/initial-release/WORKFLOWS.md)
+
 <details>
 <summary><strong>Technical overview</strong></summary>
 
