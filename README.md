@@ -6,10 +6,29 @@
 
 <h1 align="center">🛰️ Autonomous Loop</h1>
 
+When several recurring jobs compete for limited time, use past results to choose which one to run next. The scheduler gives productive jobs more turns and still revisits the alternatives.
+
+## How should 20 turns be divided between two jobs?
+
+The offline example allows 20 runs and supplies two tasks with different simulated scores. The higher-scoring task gets **16 turns** and the other gets **4**. You can see both the preference and the room left to try the other option.
+
+- **Allocate a test window** — Let two test suites compete for extra runs using a common measure such as newly confirmed failures. Keep compulsory checks on their regular schedule.
+- **Test competing routines** — Give two data cleanup methods a score for each validated batch. Use a fixed number of runs to observe which method the scheduler starts to favor.
+
+> [!TIP]
+> Run `node examples/demo.cjs` and compare the two counts. The [example runner](examples/demo.cjs) shows how each score is calculated.
+
+You supply the work and the scoring rule. A score that rewards speed alone can favor a fast job that produces poor results.
+
+<details>
+<summary><strong>Technical overview</strong></summary>
+
 <p align="center">
   <b>A crash-safe background loop that picks the highest-value task with a bandit, runs it through any runner you plug in, records the outcome, and biases the next pick.</b><br>
   <sub>Autonomous Loop is the daemon that keeps an agent working on its own. Give it a list of tasks and a runner — a shell command, an agent CLI, any async function — and each cycle it selects one task with a UCB1 bandit (balancing proven winners against under-tried options), runs it under a wall-clock timeout, records the outcome and a reward, and updates the task's stats so the next pick is smarter. A pid-liveness lock means only one instance runs and a dead one never wedges the queue. Run one cycle, or loop forever on an interval as a service. Pure Node, zero dependencies, fail-open.</sub>
 </p>
+
+</details>
 
 <p align="center">
 <img src="https://img.shields.io/badge/license-MIT-F0A73C" alt="MIT">
